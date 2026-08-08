@@ -1,6 +1,7 @@
 Imports System.Windows
 Imports System.Windows.Threading
 
+
 Namespace SistemaAvanzadoBTP
 
     Partial Public Class App
@@ -10,24 +11,27 @@ Namespace SistemaAvanzadoBTP
 
             If Not DatabaseConnection.PuedeConectar() Then
                 Logger.Error("Sin conexión a la base de datos al arrancar")
-                MessageBox.Show(
+                Views.DialogoBTP.MostrarError(
                     "No se pudo conectar a la base de datos." & vbCrLf & vbCrLf &
                     "Verifica que SQL Server esté activo." & vbCrLf & vbCrLf &
-                    $"Archivo BD: {AppSettings.DbArchivo}",
-                    "Error de Conexión", MessageBoxButton.OK, MessageBoxImage.Error)
+                    $"Servidor: {AppSettings.DbServer}" & vbCrLf &
+                    $"Base de datos: {AppSettings.DbDatabase}",
+                    "Error de Conexión")
                 Application.Current.Shutdown()
                 Return
             End If
 
             Logger.Info("Conexión a BD verificada ✓")
 
+            ' ── Música de fondo — inicia una sola vez aquí y persiste toda la sesión
+            MusicaService.Iniciar()
+
             Try
                 Dim splash As New SistemaAvanzadoBTP.Views.SplashView()
                 splash.Show()
             Catch ex As Exception
                 Logger.Error("Error mostrando SplashView", ex)
-                MessageBox.Show("Error al iniciar: " & ex.Message, "Error",
-                                MessageBoxButton.OK, MessageBoxImage.Error)
+                Views.DialogoBTP.MostrarError("Error al iniciar: " & ex.Message, "Error")
                 Application.Current.Shutdown()
             End Try
         End Sub
@@ -35,10 +39,10 @@ Namespace SistemaAvanzadoBTP
         Private Sub App_DispatcherUnhandledException(sender As Object,
                                                       e As DispatcherUnhandledExceptionEventArgs)
             Logger.Error("ERROR NO MANEJADO", e.Exception)
-            MessageBox.Show(
+            Views.DialogoBTP.MostrarError(
                 "Ocurrió un error inesperado:" & vbCrLf & e.Exception.Message & vbCrLf & vbCrLf &
                 "El error fue registrado en el archivo de logs.",
-                "Error del Sistema", MessageBoxButton.OK, MessageBoxImage.Error)
+                "Error del Sistema")
             e.Handled = True
         End Sub
 

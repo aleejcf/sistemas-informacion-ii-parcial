@@ -1,16 +1,41 @@
-﻿<Window x:Class="SistemaAvanzadoBTP.Views.WelcomeView"
+<Window x:Class="SistemaAvanzadoBTP.Views.WelcomeView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Bienvenida" Height="700" Width="900"
     WindowStartupLocation="CenterScreen"
     WindowStyle="None"
-    Background="#1a1a1a"
+    Background="#F0EFEC"
     AllowsTransparency="False"
     MouseDown="Window_MouseDown">
+    <Window.Resources>
+        <RadialGradientBrush x:Key="ManchaCian" Center="0.1,0.05" RadiusX="0.8" RadiusY="0.8">
+            <GradientStop Color="#4DD0E1" Offset="0.0"/>
+            <GradientStop Color="#26C6DA" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="ManchaCoral" Center="0.95,0.95" RadiusX="0.85" RadiusY="0.85">
+            <GradientStop Color="#EF9A9A" Offset="0.0"/>
+            <GradientStop Color="#E57373" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+    </Window.Resources>
 
-    <Grid Background="#1a1a1a">
+    <Grid>
+        <!-- ── Fondo Liquid Glass ── -->
+        <Rectangle Fill="#F0EFEC"/>
+        <Rectangle Fill="{StaticResource ManchaCian}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Fill="{StaticResource ManchaCoral}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+
         <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
-            <Border Background="White" CornerRadius="15" 
+            <Border Background="#D9FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="15" 
                 Width="600" Padding="40" Margin="0,-16,0,0">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
 

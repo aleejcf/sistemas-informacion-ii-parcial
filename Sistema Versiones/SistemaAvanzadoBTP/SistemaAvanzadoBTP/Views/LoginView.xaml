@@ -1,70 +1,128 @@
-﻿<Window x:Class="SistemaAvanzadoBTP.Views.LoginView"
+<Window x:Class="SistemaAvanzadoBTP.Views.LoginView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Iniciar Sesión" Height="600" Width="500"
+    Title="Iniciar Sesión"
+    SizeToContent="Height"
+    Width="500"
+    MinHeight="560"
     WindowStartupLocation="CenterScreen"
     WindowStyle="None"
-    Background="#1a1a1a"
+    Background="#F0EFEC"
     AllowsTransparency="False"
-    MouseDown="Window_MouseDown">
+    MouseDown="Window_MouseDown"
+    PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <RadialGradientBrush x:Key="ManchaCian" Center="0.1,0.05" RadiusX="0.8" RadiusY="0.8">
+            <GradientStop Color="#4DD0E1" Offset="0.0"/>
+            <GradientStop Color="#26C6DA" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="ManchaCoral" Center="0.95,0.95" RadiusX="0.85" RadiusY="0.85">
+            <GradientStop Color="#EF9A9A" Offset="0.0"/>
+            <GradientStop Color="#E57373" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+        <ControlTemplate x:Key="PlantillaOjo" TargetType="ToggleButton">
+            <Grid Width="24" Height="24">
+                <Path Data="M2,12 C2,12 6,5 12,5 C18,5 22,12 22,12 C22,12 18,19 12,19 C6,19 2,12 2,12 Z"
+                    Stroke="#777777" StrokeThickness="1.6" Fill="Transparent"
+                    Stretch="Fill" Width="22" Height="14"/>
+                <Ellipse Width="6" Height="6" Fill="#777777"/>
+                <Line x:Name="LineaTachada"
+                    X1="3" Y1="20" X2="21" Y2="4"
+                    Stroke="#777777" StrokeThickness="1.6"
+                    Visibility="Visible"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="LineaTachada" Property="Visibility" Value="Collapsed"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Window.Resources>
 
-    <Grid Background="#1a1a1a">
-        <Border Background="White" CornerRadius="15" 
-            Width="450" Height="529" Padding="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Grid>
+        <!-- ── Fondo Liquid Glass ── -->
+        <Rectangle Fill="#F0EFEC"/>
+        <Rectangle Fill="{StaticResource ManchaCian}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Fill="{StaticResource ManchaCoral}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+
+        <!-- ── Tarjeta de login ── -->
+        <Border Background="#D9FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="15"
+            Width="450" Padding="40,40,40,40" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
             <StackPanel VerticalAlignment="Center">
                 <!-- Encabezado -->
-                <TextBlock Text="INICIAR SESIÓN" 
+                <TextBlock Text="INICIAR SESIÓN"
                     FontSize="28" FontWeight="Bold" Foreground="#E63946"
                     TextAlignment="Center" Margin="0,0,0,10"/>
-
-                <TextBlock Text="Ingresa tus credenciales" 
+                <TextBlock Text="Ingresa tus credenciales"
                     FontSize="12" Foreground="#1a1a1a"
-                    TextAlignment="Center" Opacity="0.6" Margin="0,0,0,40"/>
+                    TextAlignment="Center" Opacity="0.6" Margin="0,0,0,30"/>
 
                 <!-- Usuario -->
-                <TextBlock Text="Usuario" FontSize="12" FontWeight="Bold" 
+                <TextBlock Text="Usuario" FontSize="12" FontWeight="Bold"
                     Foreground="#1a1a1a" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtUsuario" 
-                    Margin="0,0,0,25" Height="35" Padding="15,10"
+                <TextBox x:Name="TxtUsuario"
+                    Margin="0,0,0,20" Height="42" Padding="15,8"
+                    VerticalContentAlignment="Center" FontSize="14"
                     BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
                     Background="Transparent" Foreground="#1a1a1a"/>
 
                 <!-- Contraseña -->
-                <TextBlock Text="Contraseña" FontSize="12" FontWeight="Bold" 
+                <TextBlock Text="Contraseña" FontSize="12" FontWeight="Bold"
                     Foreground="#1a1a1a" Margin="0,0,0,5"/>
-                <PasswordBox x:Name="PwdContrasena" 
-                    Margin="0,0,0,20" Height="35" Padding="15,10"
-                    BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
-                    Background="Transparent" Foreground="#1a1a1a"/>
+                <Grid Margin="0,0,0,15">
+                    <PasswordBox x:Name="PwdContrasena"
+                        Height="42" Padding="15,8,45,8"
+                        VerticalContentAlignment="Center" FontSize="14"
+                        BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
+                        Background="Transparent" Foreground="#1a1a1a"/>
+                    <TextBox x:Name="TxtContrasenaVisible"
+                        Height="42" Padding="15,8,45,8"
+                        VerticalContentAlignment="Center" FontSize="14"
+                        BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
+                        Background="Transparent" Foreground="#1a1a1a"
+                        Visibility="Collapsed"
+                        TextChanged="TxtContrasenaVisible_TextChanged"
+                        SelectionChanged="TxtContrasenaVisible_SelectionChanged"/>
+                    <ToggleButton x:Name="OjoPassword"
+                        Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Margin="0,0,6,0" Background="Transparent" BorderThickness="0"
+                        Cursor="Hand" Click="OjoPassword_Click"
+                        Template="{StaticResource PlantillaOjo}"
+                        ToolTip="Mostrar/ocultar contraseña"/>
+                </Grid>
 
                 <!-- Olvidaste contraseña -->
-                <Button Content="¿Olvidaste tu contraseña?" 
-                    Background="Transparent"
-                    Foreground="#00BCD4"
-                    BorderThickness="0"
-                    Cursor="Hand"
-                    Margin="0,0,0,30"
-                    HorizontalAlignment="Right"
-                    Name="BtnOlvideContrasena"
-                    Click="BtnOlvideContrasena_Click"
+                <Button Content="¿Olvidaste tu contraseña?"
+                    Background="Transparent" Foreground="#00BCD4"
+                    BorderThickness="0" Cursor="Hand"
+                    Margin="0,0,0,20" HorizontalAlignment="Right"
+                    Name="BtnOlvideContrasena" Click="BtnOlvideContrasena_Click"
                     FontSize="11"/>
 
                 <!-- Botones -->
-                <StackPanel>
-                    <Button Content="🔑 INGRESAR" 
-                        Background="#00BCD4" Foreground="White"
-                        Height="45" Name="BtnIngresar" Click="BtnIngresar_Click" 
-                        Margin="0,0,0,15" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                <Button Content="🔑 INGRESAR"
+                    Background="#00BCD4" Foreground="White"
+                    Height="45" Name="BtnIngresar" Click="BtnIngresar_Click"
+                    Margin="0,0,0,12" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                <Button Content="← VOLVER"
+                    Background="#CCCCCC" Foreground="#1a1a1a"
+                    Height="45" Name="BtnVolver" Click="BtnVolver_Click"
+                    FontSize="14" FontWeight="Bold" Cursor="Hand"/>
 
-                    <Button Content="← VOLVER" 
-                        Background="#CCCCCC" Foreground="#1a1a1a"
-                        Height="45" Name="BtnVolver" Click="BtnVolver_Click"
-                        FontSize="14" FontWeight="Bold" Cursor="Hand"/>
-                </StackPanel>
-
-                <!-- Mensaje de estado -->
-                <TextBlock x:Name="TxtMensaje" 
-                    FontSize="11" TextAlignment="Center" Margin="0,20,0,0"
+                <!-- Mensaje de estado — siempre visible, altura reservada -->
+                <TextBlock x:Name="TxtMensaje"
+                    FontSize="11" TextAlignment="Center"
+                    Margin="0,16,0,0" MinHeight="18"
                     Foreground="#E63946" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>

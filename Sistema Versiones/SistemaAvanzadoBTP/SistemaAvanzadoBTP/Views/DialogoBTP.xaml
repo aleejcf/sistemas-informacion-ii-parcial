@@ -1,0 +1,84 @@
+<Window x:Class="SistemaAvanzadoBTP.Views.DialogoBTP"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="BTP" Height="220" Width="420"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    Background="#F0EFEC"
+    AllowsTransparency="False"
+    ResizeMode="NoResize"
+    Topmost="True"
+    ShowInTaskbar="False"
+    MouseDown="Window_MouseDown">
+    <Window.Resources>
+        <RadialGradientBrush x:Key="ManchaCian" Center="0.1,0.05" RadiusX="0.9" RadiusY="0.9">
+            <GradientStop Color="#4DD0E1" Offset="0.0"/>
+            <GradientStop Color="#26C6DA" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="ManchaCoral" Center="0.95,0.95" RadiusX="0.9" RadiusY="0.9">
+            <GradientStop Color="#EF9A9A" Offset="0.0"/>
+            <GradientStop Color="#E57373" Offset="0.5"/>
+            <GradientStop Color="Transparent" Offset="1.0"/>
+        </RadialGradientBrush>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ── Fondo Liquid Glass ── -->
+        <Rectangle Fill="#F0EFEC"/>
+        <Rectangle Fill="{StaticResource ManchaCian}" Opacity="0.5">
+            <Rectangle.Effect>
+                <BlurEffect Radius="60" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Fill="{StaticResource ManchaCoral}" Opacity="0.5">
+            <Rectangle.Effect>
+                <BlurEffect Radius="60" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+
+        <!-- ── Tarjeta del diálogo ── -->
+        <Border Background="#E6FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="15"
+            Margin="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Encabezado con ícono -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="25,20,25,10">
+                    <TextBlock x:Name="TxtIcono" Text="ℹ️" FontSize="26" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtTitulo" Text="BTP Informática"
+                        FontSize="18" FontWeight="Bold" Foreground="#1a1a1a"
+                        VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Mensaje -->
+                <TextBlock x:Name="TxtMensaje" Grid.Row="1"
+                    FontSize="14" Foreground="#1a1a1a" Opacity="0.85"
+                    TextWrapping="Wrap" TextAlignment="Center"
+                    VerticalAlignment="Center" Margin="25,0,25,10"/>
+
+                <!-- Botones -->
+                <StackPanel x:Name="PnlBotones" Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <Button x:Name="BtnSi" Content="SÍ" Click="BtnSi_Click"
+                        Background="#00BCD4" Foreground="White" FontWeight="Bold"
+                        Width="100" Height="38" Margin="0,0,12,0"
+                        BorderThickness="0" Cursor="Hand" FontSize="13"/>
+                    <Button x:Name="BtnNo" Content="NO" Click="BtnNo_Click"
+                        Background="#CCCCCC" Foreground="#1a1a1a" FontWeight="Bold"
+                        Width="100" Height="38" Margin="0"
+                        BorderThickness="0" Cursor="Hand" FontSize="13"/>
+                    <Button x:Name="BtnAceptar" Content="ACEPTAR" Click="BtnAceptar_Click"
+                        Background="#00BCD4" Foreground="White" FontWeight="Bold"
+                        Width="120" Height="38" Margin="0"
+                        BorderThickness="0" Cursor="Hand" FontSize="13"
+                        Visibility="Collapsed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

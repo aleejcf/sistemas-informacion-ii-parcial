@@ -20,8 +20,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Timer_Tick(sender As Object, e As EventArgs)
             timer.Stop()
             Dim welcome As New WelcomeView()
-            welcome.Show()
-            Me.Close()
+            Utilities.TransicionVentana.TransicionarA(Me, welcome)
         End Sub
 
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)

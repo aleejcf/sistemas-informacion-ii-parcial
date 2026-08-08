@@ -1,4 +1,4 @@
-Imports System.Data.SQLite
+Imports System.Data.SqlClient
 Imports BCrypt.Net
 
 Public Class AuthService
@@ -14,14 +14,17 @@ Public Class AuthService
             Return False
         End If
         If Not Validator.EsEmailValido(email) Then
-            Logger.Warning($"email inválido '{email}'") : Return False
+            Logger.Warning($"email inválido '{email}'")
+            Return False
         End If
         If Not Validator.EsNombreUsuarioValido(usuario) Then
-            Logger.Warning($"usuario inválido '{usuario}'") : Return False
+            Logger.Warning($"usuario inválido '{usuario}'")
+            Return False
         End If
         Dim resClave = Validator.ValidarContrasena(contrasena)
         If Not resClave.EsValida Then
-            Logger.Warning($"contraseña inválida — {resClave.Mensaje}") : Return False
+            Logger.Warning($"contraseña inválida — {resClave.Mensaje}")
+            Return False
         End If
         Try
             Dim hash As String = BCrypt.Net.BCrypt.HashPassword(contrasena, workFactor:=11)
@@ -30,12 +33,12 @@ Public Class AuthService
                  PreguntaSeguridad, RespuestaSeguridad, EstaActivo)
                  VALUES (@nombre, @email, @usuario, @hash, @pregunta, @respuesta, 1)"
             DatabaseConnection.ExecuteNonQuery(query,
-                New SQLiteParameter("@nombre", nombreCompleto),
-                New SQLiteParameter("@email", email.ToLower().Trim()),
-                New SQLiteParameter("@usuario", usuario.Trim()),
-                New SQLiteParameter("@hash", hash),
-                New SQLiteParameter("@pregunta", If(pregunta, "")),
-                New SQLiteParameter("@respuesta", If(respuesta, "")))
+                New SqlParameter("@nombre", nombreCompleto),
+                New SqlParameter("@email", email.ToLower().Trim()),
+                New SqlParameter("@usuario", usuario.Trim()),
+                New SqlParameter("@hash", hash),
+                New SqlParameter("@pregunta", If(pregunta, "")),
+                New SqlParameter("@respuesta", If(respuesta, "")))
             Logger.Info($"Usuario registrado: {usuario}")
             Return True
         Catch ex As Exception
@@ -53,7 +56,7 @@ Public Class AuthService
                 "SELECT UsuarioID, NombreCompleto, Email, Usuario, ContrasenaHash, EstaActivo
                  FROM Usuarios WHERE Usuario = @usuario AND EstaActivo = 1"
             Dim dt = DatabaseConnection.ExecuteQuery(query,
-                New SQLiteParameter("@usuario", usuario.Trim()))
+                New SqlParameter("@usuario", usuario.Trim()))
             If dt.Rows.Count = 0 Then
                 Logger.Info($"Login fallido — no encontrado: {usuario}")
                 Return Nothing
@@ -82,8 +85,8 @@ Public Class AuthService
             Dim query As String =
                 "SELECT COUNT(*) FROM Usuarios WHERE Usuario = @usuario OR Email = @email"
             Dim res = DatabaseConnection.ExecuteScalar(query,
-                New SQLiteParameter("@usuario", usuario.Trim()),
-                New SQLiteParameter("@email", email.ToLower().Trim()))
+                New SqlParameter("@usuario", usuario.Trim()),
+                New SqlParameter("@email",   email.ToLower().Trim()))
             Return CInt(res) > 0
         Catch ex As Exception
             Logger.Error("UsuarioExiste falló", ex)
@@ -95,14 +98,13 @@ Public Class AuthService
         If Not Validator.EsEmailValido(email) Then Return Nothing
         Dim codigo As String = New Random(Environment.TickCount).Next(100000, 999999).ToString()
         Try
-            ' SQLite usa datetime('now', '+30 minutes') en vez de DATEADD
             Dim query As String =
                 "UPDATE Usuarios SET CodigoRecuperacion = @codigo,
-                 FechaExpiracionCodigoRecuperacion = datetime('now', '+30 minutes')
+                 FechaExpiracionCodigoRecuperacion = DATEADD(MINUTE, 30, GETDATE())
                  WHERE Email = @email"
             Dim filas = DatabaseConnection.ExecuteNonQuery(query,
-                New SQLiteParameter("@codigo", codigo),
-                New SQLiteParameter("@email", email.ToLower().Trim()))
+                New SqlParameter("@codigo", codigo),
+                New SqlParameter("@email",  email.ToLower().Trim()))
             If filas = 0 Then
                 Logger.Warning($"email no registrado '{email}'")
                 Return Nothing
@@ -118,14 +120,13 @@ Public Class AuthService
     Public Shared Function VerificarCodigoRecuperacion(email As String, codigo As String) As Boolean
         If String.IsNullOrWhiteSpace(email) OrElse String.IsNullOrWhiteSpace(codigo) Then Return False
         Try
-            ' SQLite usa datetime('now') en vez de GETDATE()
             Dim query As String =
                 "SELECT COUNT(*) FROM Usuarios WHERE Email = @email
                  AND CodigoRecuperacion = @codigo
-                 AND FechaExpiracionCodigoRecuperacion > datetime('now')"
+                 AND FechaExpiracionCodigoRecuperacion > GETDATE()"
             Dim res = DatabaseConnection.ExecuteScalar(query,
-                New SQLiteParameter("@email", email.ToLower().Trim()),
-                New SQLiteParameter("@codigo", codigo.Trim()))
+                New SqlParameter("@email",  email.ToLower().Trim()),
+                New SqlParameter("@codigo", codigo.Trim()))
             Return CInt(res) > 0
         Catch ex As Exception
             Logger.Error($"VerificarCodigo falló para '{email}'", ex)
@@ -142,8 +143,8 @@ Public Class AuthService
                  CodigoRecuperacion = NULL, FechaExpiracionCodigoRecuperacion = NULL
                  WHERE Email = @email"
             DatabaseConnection.ExecuteNonQuery(query,
-                New SQLiteParameter("@hash", hash),
-                New SQLiteParameter("@email", email.ToLower().Trim()))
+                New SqlParameter("@hash",  hash),
+                New SqlParameter("@email", email.ToLower().Trim()))
             Logger.Info($"Contraseña restablecida para: {email}")
             Return True
         Catch ex As Exception

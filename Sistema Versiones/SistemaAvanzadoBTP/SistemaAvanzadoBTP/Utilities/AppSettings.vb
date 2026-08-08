@@ -3,19 +3,21 @@ Imports System.IO
 
 Public Module AppSettings
 
-    Public ReadOnly Property DbArchivo As String
+    Public ReadOnly Property DbServer As String
         Get
-            Dim rel As String = Leer("DB.Archivo", "SistemaAvanzadoBTP.db")
-            If Not Path.IsPathRooted(rel) Then
-                Return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, rel)
-            End If
-            Return rel
+            Return Leer("DB.Server", ".\SQLEXPRESS")
+        End Get
+    End Property
+
+    Public ReadOnly Property DbDatabase As String
+        Get
+            Return Leer("DB.Database", "SistemaAvanzadoBTP")
         End Get
     End Property
 
     Public ReadOnly Property ConnectionString As String
         Get
-            Return $"Data Source={DbArchivo};Version=3;"
+            Return $"Server={DbServer};Database={DbDatabase};Integrated Security=True;Pooling=True;Min Pool Size=1;Max Pool Size=10;"
         End Get
     End Property
 
@@ -37,12 +39,7 @@ Public Module AppSettings
         End Get
     End Property
 
-    Public ReadOnly Property SonidoClick As String
-        Get
-            Dim rel As String = Leer("Sonido.Click", "musica\click.wav")
-            Return Path.Combine(ProgramasRuta, rel)
-        End Get
-    End Property
+    ' ── Email ────────────────────────────────────────────────────────────────
 
     Public ReadOnly Property EmailRemitente As String
         Get
@@ -68,11 +65,15 @@ Public Module AppSettings
         End Get
     End Property
 
+    ' ── Seguridad ────────────────────────────────────────────────────────────
+
     Public ReadOnly Property LongitudMinContrasena As Integer
         Get
             Return Integer.Parse(Leer("Seguridad.LongitudMinContrasena", "6"))
         End Get
     End Property
+
+    ' ── Log ──────────────────────────────────────────────────────────────────
 
     Public ReadOnly Property LogModo As String
         Get
@@ -89,6 +90,8 @@ Public Module AppSettings
             Return rel
         End Get
     End Property
+
+    ' ── Interno ──────────────────────────────────────────────────────────────
 
     Private Function Leer(clave As String, valorPorDefecto As String) As String
         Dim valor As String = ConfigurationManager.AppSettings(clave)

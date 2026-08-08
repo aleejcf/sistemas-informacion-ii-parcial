@@ -4,7 +4,7 @@
     Title="Sistema Principal" Height="800" Width="1200"
     WindowStartupLocation="CenterScreen"
     WindowStyle="None"
-    Background="#1a1a1a"
+    Background="#0d0d0d"
     AllowsTransparency="False"
     MouseDown="Window_MouseDown">
 
@@ -14,12 +14,59 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- ── Fondo "Liquid Glass": manchas suaves y difusas, tono pastel ── -->
+        <Grid.Resources>
+            <RadialGradientBrush x:Key="ManchaCian" Center="0.1,0.05" RadiusX="0.8" RadiusY="0.8">
+                <GradientStop Color="#4DD0E1" Offset="0.0"/>
+                <GradientStop Color="#26C6DA" Offset="0.5"/>
+                <GradientStop Color="Transparent" Offset="1.0"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="ManchaCoral" Center="0.95,0.95" RadiusX="0.85" RadiusY="0.85">
+                <GradientStop Color="#EF9A9A" Offset="0.0"/>
+                <GradientStop Color="#E57373" Offset="0.5"/>
+                <GradientStop Color="Transparent" Offset="1.0"/>
+            </RadialGradientBrush>
+        </Grid.Resources>
+
+        <!-- Base clara y neutra para que el efecto sea sutil, no un cartel de neón -->
+        <Rectangle Grid.ColumnSpan="2" Fill="#F0EFEC"/>
+
+        <Rectangle Grid.ColumnSpan="2" Fill="{StaticResource ManchaCian}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+        <Rectangle Grid.ColumnSpan="2" Fill="{StaticResource ManchaCoral}" Opacity="0.55">
+            <Rectangle.Effect>
+                <BlurEffect Radius="70" RenderingBias="Performance"/>
+            </Rectangle.Effect>
+        </Rectangle>
+
         <!-- SIDEBAR IZQUIERDO -->
-        <Border Grid.Column="0" Background="White" Padding="20">
+        <Border Grid.Column="0" Background="#B3FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="0,0,1,0" Padding="20">
+            <Border.Effect>
+                <DropShadowEffect Color="#1a1a2e" Direction="0"
+                    ShadowDepth="3" BlurRadius="20" Opacity="0.12"/>
+            </Border.Effect>
             <StackPanel>
                 <!-- Logo y Título -->
-                <Image Source="/Resources/btpi_black.png" 
-                        Width="150" Height="150" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                <Grid Margin="0,0,0,20">
+                    <Image Source="/Resources/btpi_black.png" 
+                        Width="150" Height="150" HorizontalAlignment="Center"/>
+                    <ToggleButton x:Name="BtnMuteMusica"
+                        Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Cursor="Hand" Click="BtnMuteMusica_Click"
+                        ToolTip="Silenciar/activar música de fondo">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border Background="#1AFFFFFF" CornerRadius="16">
+                                    <TextBlock x:Name="IconoMute" Text="🔊" FontSize="15"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                </Grid>
 
                 <TextBlock Text="BTP" 
                     FontSize="24" FontWeight="Bold" Foreground="#E63946"
@@ -87,10 +134,14 @@
         </Border>
 
         <!-- CONTENIDO PRINCIPAL -->
-        <Border Grid.Column="1" Background="#F5F5F5">
+        <Border Grid.Column="1" Background="#99F5F5F5">
             <StackPanel>
                 <!-- Barra Superior -->
-                <Border Background="White" Height="117" Padding="30">
+                <Border Background="#B3FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="0,0,0,1" Height="117" Padding="30">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#1a1a2e" Direction="270"
+                            ShadowDepth="2" BlurRadius="18" Opacity="0.10"/>
+                    </Border.Effect>
                     <Grid>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock x:Name="TxtTituloPrincipal" 
@@ -114,7 +165,7 @@
                 </Border>
 
                 <!-- Contenido Dinámico -->
-                <Border Background="#F5F5F5" Padding="30">
+                <Border Background="Transparent" Padding="30">
                     <!-- SECCIÓN DE PROGRAMAS -->
                     <StackPanel x:Name="PnlProgramas">
                         <TextBlock Text="📂 MIS PROGRAMAS" 
@@ -155,10 +206,14 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="White" 
-                                            CornerRadius="10" Margin="10" Width="180" Height="180"
+                                        <Border Background="#D9FFFFFF" BorderBrush="#4DFFFFFF" BorderThickness="1"
+                                            CornerRadius="14" Margin="10" Width="180" Height="180"
                                             Cursor="Hand"
                                             MouseDown="Border_MouseDown">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="#1a1a2e" Direction="270"
+                                                    ShadowDepth="4" BlurRadius="16" Opacity="0.18"/>
+                                            </Border.Effect>
                                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
                                                 <TextBlock Text="▶️" 
                                                     FontSize="48" TextAlignment="Center" Margin="0,0,0,10"/>
@@ -177,8 +232,12 @@
         </Border>
         <Border x:Name="BrdNotificacion" Visibility="Collapsed"
         VerticalAlignment="Bottom" HorizontalAlignment="Center"
-        Margin="0,0,0,24" CornerRadius="8" Padding="22,12"
+        Margin="0,0,0,24" CornerRadius="10" Padding="22,12"
         Panel.ZIndex="99">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Direction="270"
+                    ShadowDepth="6" BlurRadius="22" Opacity="0.30"/>
+            </Border.Effect>
             <TextBlock x:Name="TxtNotificacion" Foreground="White"
                FontSize="14" FontWeight="SemiBold"/>
         </Border>
