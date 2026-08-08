@@ -1,0 +1,42 @@
+# ── Salidas de compilación ───────────────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+
+# ── NuGet ────────────────────────────────────────────────────────────────
+# packages/ se restaura con `nuget restore`; lo que manda es packages.config.
+packages/
+*.nupkg
+
+# ── Visual Studio ────────────────────────────────────────────────────────
+.vs/
+*.user
+*.suo
+
+# ── Bases de datos adjuntas ──────────────────────────────────────────────
+# Los .mdf/.ldf son binarios que SQL Server mantiene bloqueados. Lo que se
+# versiona son los scripts de "Alejandro SQL/Scripts", que sí reconstruyen
+# la base desde cero.
+*.mdf
+*.ldf
+
+# ── Binarios grandes ─────────────────────────────────────────────────────
+# musica_fondo.MP3 pesa 420 MB. Git guardaría una copia entera por cada
+# versión en la que aparece, así que el repositorio pesaría más que los ZIPs
+# que vino a reemplazar. Se conserva una sola vez fuera del control de
+# versiones y se copia a la salida al compilar.
+*.mp3
+*.MP3
+*.mp4
+
+# El runtime de escritorio de .NET se descarga de Microsoft cuando hace
+# falta; no es código de este proyecto.
+Redist/
+
+# ── Los ZIPs que este repositorio viene a reemplazar ─────────────────────
+*.zip
+
+# ── Secretos ─────────────────────────────────────────────────────────────
+# La contraseña de aplicación de Gmail ya se fue una vez dentro de un
+# paquete entregado. No vuelve a pasar por aquí.
+google-oauth.json
+appsettings.local.json
