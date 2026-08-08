@@ -1,4 +1,4 @@
-﻿Public Class Usuario
+Public Class Usuario
     Public Property UsuarioID As Integer
     Public Property NombreCompleto As String
     Public Property Email As String
@@ -10,4 +10,6 @@
     Public Property EstaActivo As Boolean
     Public Property CodigoRecuperacion As String
     Public Property FechaExpiracionCodigoRecuperacion As DateTime?
+    Public Property Rol As String
+    Public Property DebeCambiarContrasena As Boolean
 End Class

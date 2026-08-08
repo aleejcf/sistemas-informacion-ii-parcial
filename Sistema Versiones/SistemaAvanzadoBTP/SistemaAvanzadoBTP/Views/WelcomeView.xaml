@@ -55,13 +55,9 @@
                     <!-- Separador -->
                     <Rectangle Height="2" Fill="#00BCD4" Margin="0,0,0,30"/>
 
-                    <!-- Botones -->
+                    <!-- Botones: el Registro público se eliminó — solo el Gerente crea cuentas
+                         desde el módulo de Usuarios, dentro del sistema. -->
                     <StackPanel>
-                        <Button Content="📝 REGISTRARSE" 
-                            Background="#00BCD4" Foreground="White"
-                            Height="45" Name="BtnRegistro" Click="BtnRegistro_Click" 
-                            Margin="0,0,0,15" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
-
                         <Button Content="🔑 INICIAR SESIÓN" 
                             Background="#E63946" Foreground="White"
                             Height="45" Name="BtnLogin" Click="BtnLogin_Click" 

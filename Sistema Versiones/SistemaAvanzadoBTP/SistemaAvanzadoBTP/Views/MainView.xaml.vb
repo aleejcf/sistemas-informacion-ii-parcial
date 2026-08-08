@@ -39,10 +39,16 @@ Namespace SistemaAvanzadoBTP.Views
             Dim usuario As Usuario = CType(Application.Current.Properties("UsuarioActual"), Usuario)
             If usuario IsNot Nothing Then
                 TxtNombreUsuario.Text = usuario.NombreCompleto
-                Logger.Info($"Sesión activa: {usuario.NombreUsuario}")
+                Logger.Info($"Sesión activa: {usuario.NombreUsuario} (Rol: {usuario.Rol})")
+                AplicarPermisos(usuario.Rol)
             End If
             _todosProgramas = ProgramLauncher.ObtenerProgramas()
             MostrarProgramas(_todosProgramas)
+        End Sub
+        Private Sub AplicarPermisos(rol As String)
+            BtnClientes.Visibility = If(Permisos.PuedeGestionarClientes(rol), Visibility.Visible, Visibility.Collapsed)
+            BtnEmpleados.Visibility = If(Permisos.PuedeGestionarEmpleados(rol), Visibility.Visible, Visibility.Collapsed)
+            BtnUsuarios.Visibility = If(Permisos.PuedeGestionarUsuarios(rol), Visibility.Visible, Visibility.Collapsed)
         End Sub
 
         Private Sub InicializarReloj()
@@ -146,6 +152,24 @@ Namespace SistemaAvanzadoBTP.Views
             SoundPlayer.Click()
             TxtTituloPrincipal.Text    = "PROGRAMAS"
             TxtSubtituloPrincipal.Text = "Selecciona un programa para ejecutar"
+        End Sub
+
+        Private Sub BtnClientes_Click(sender As Object, e As RoutedEventArgs)
+            SoundPlayer.Click()
+            Dim vista As New ClientesView()
+            vista.ShowDialog()
+        End Sub
+
+        Private Sub BtnEmpleados_Click(sender As Object, e As RoutedEventArgs)
+            SoundPlayer.Click()
+            Dim vista As New EmpleadosView()
+            vista.ShowDialog()
+        End Sub
+
+        Private Sub BtnUsuarios_Click(sender As Object, e As RoutedEventArgs)
+            SoundPlayer.Click()
+            Dim vista As New UsuariosView()
+            vista.ShowDialog()
         End Sub
 
         Private Sub BtnConfiguracion_Click(sender As Object, e As RoutedEventArgs)

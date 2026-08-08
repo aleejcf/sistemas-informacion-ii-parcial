@@ -141,8 +141,15 @@ Namespace SistemaAvanzadoBTP.Views
                 Dim timer As New Threading.DispatcherTimer()
                 AddHandler timer.Tick, Sub()
                                            timer.Stop()
-                                           Dim main As New MainView()
-                                           Utilities.TransicionVentana.TransicionarA(Me, main)
+                                           ' Si es su primer ingreso (contraseña temporal generada por el Gerente),
+                                           ' lo obligamos a establecer una nueva antes de entrar al sistema.
+                                           If usuario.DebeCambiarContrasena Then
+                                               Dim cambiarContrasena As New CambiarContrasenaObligatoriaView(usuario)
+                                               Utilities.TransicionVentana.TransicionarA(Me, cambiarContrasena)
+                                           Else
+                                               Dim main As New MainView()
+                                               Utilities.TransicionVentana.TransicionarA(Me, main)
+                                           End If
                                        End Sub
                 timer.Interval = New TimeSpan(0, 0, 0, 0, 1500)
                 timer.Start()

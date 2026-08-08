@@ -87,19 +87,15 @@ Namespace SistemaAvanzadoBTP.Views
                 MostrarMensaje("⚠️ Email inválido", False) : Return
             End If
 
-            Dim codigo As String = AuthService.GenerarCodigoRecuperacion(TxtEmail.Text)
-            If codigo IsNot Nothing Then
-                Dim resultado As Boolean = Await EmailService.EnviarCodigoRecuperacion(TxtEmail.Text, codigo)
-                If resultado Then
-                    MostrarMensaje("✓ Código enviado a tu email", True)
-                    PnlCodigo.Visibility               = Visibility.Visible
-                    BtnRestablecerContrasena.Visibility = Visibility.Visible
-                    BtnEnviarCodigo.IsEnabled           = False
-                Else
-                    MostrarMensaje("✗ Error al enviar el email", False)
-                End If
+            Dim resultado As Boolean = Await AuthService.GenerarYEnviarCodigoRecuperacion(TxtEmail.Text)
+            If resultado Then
+                MostrarMensaje("✓ Código enviado a tu email", True)
+                PnlCodigo.Visibility               = Visibility.Visible
+                BtnRestablecerContrasena.Visibility = Visibility.Visible
+                BtnEnviarCodigo.IsEnabled           = False
             Else
-                MostrarMensaje("✗ Email no registrado", False)
+                ' Por seguridad no se distingue entre "email no registrado" y "fallo de envío".
+                MostrarMensaje("✗ No se pudo enviar el código. Verifica el email ingresado.", False)
             End If
         End Sub
 

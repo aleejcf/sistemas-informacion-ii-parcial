@@ -8,6 +8,42 @@
     AllowsTransparency="False"
     MouseDown="Window_MouseDown">
 
+    <Window.Resources>
+        <Style x:Key="BotonMenu" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="FondoBoton" Background="{TemplateBinding Background}"
+                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="FondoBoton" Property="Background" Value="#1A00BCD4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BotonCerrarSesion" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="FondoBoton" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="FondoBoton" Property="Background" Value="#C62839"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid Background="#0d0d0d">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
@@ -43,94 +79,130 @@
         </Rectangle>
 
         <!-- SIDEBAR IZQUIERDO -->
-        <Border Grid.Column="0" Background="#B3FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="0,0,1,0" Padding="20">
+        <Border Grid.Column="0" Background="#B3FFFFFF" BorderBrush="#40FFFFFF" BorderThickness="0,0,1,0">
             <Border.Effect>
                 <DropShadowEffect Color="#1a1a2e" Direction="0"
                     ShadowDepth="3" BlurRadius="20" Opacity="0.12"/>
             </Border.Effect>
-            <StackPanel>
-                <!-- Logo y Título -->
-                <Grid Margin="0,0,0,20">
-                    <Image Source="/Resources/btpi_black.png" 
-                        Width="150" Height="150" HorizontalAlignment="Center"/>
-                    <ToggleButton x:Name="BtnMuteMusica"
-                        Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top"
-                        Cursor="Hand" Click="BtnMuteMusica_Click"
-                        ToolTip="Silenciar/activar música de fondo">
-                        <ToggleButton.Template>
-                            <ControlTemplate TargetType="ToggleButton">
-                                <Border Background="#1AFFFFFF" CornerRadius="16">
-                                    <TextBlock x:Name="IconoMute" Text="🔊" FontSize="15"
-                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </ToggleButton.Template>
-                    </ToggleButton>
-                </Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <TextBlock Text="BTP" 
-                    FontSize="24" FontWeight="Bold" Foreground="#E63946"
-                    TextAlignment="Center" Margin="0,0,0,5"/>
+                <!-- Contenido superior: logo, bienvenida y menú — con scroll si no cabe -->
+                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="20,20,20,0">
+                    <StackPanel>
+                        <!-- Logo y Título -->
+                        <Grid Margin="0,0,0,20">
+                            <Image Source="/Resources/btpi_black.png" 
+                                Width="150" Height="150" HorizontalAlignment="Center"/>
+                            <ToggleButton x:Name="BtnMuteMusica"
+                                Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Cursor="Hand" Click="BtnMuteMusica_Click"
+                                ToolTip="Silenciar/activar música de fondo">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="#1AFFFFFF" CornerRadius="16">
+                                            <TextBlock x:Name="IconoMute" Text="🔊" FontSize="15"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                        </Grid>
 
-                <TextBlock Text="INFORMÁTICA" 
-                    FontSize="12" Foreground="#00BCD4"
-                    TextAlignment="Center" Margin="0,0,0,30"/>
+                        <TextBlock Text="BTP" 
+                            FontSize="24" FontWeight="Bold" Foreground="#E63946"
+                            TextAlignment="Center" Margin="0,0,0,5"/>
 
-                <!-- Separador -->
-                <Rectangle Height="2" Fill="#00BCD4" Margin="0,0,0,20"/>
+                        <TextBlock Text="INFORMÁTICA" 
+                            FontSize="12" Foreground="#00BCD4"
+                            TextAlignment="Center" Margin="0,0,0,30"/>
 
-                <!-- Bienvenida -->
-                <TextBlock Text="Bienvenido," 
-                    FontSize="11" Foreground="#999999" Margin="0,0,0,5"/>
-                <TextBlock x:Name="TxtNombreUsuario" 
-                    FontSize="13" FontWeight="Bold" Foreground="#1a1a1a"
-                    TextWrapping="Wrap" Margin="0,0,0,30"/>
+                        <!-- Separador -->
+                        <Rectangle Height="2" Fill="#00BCD4" Margin="0,0,0,20"/>
 
-                <!-- Menú -->
-                <TextBlock Text="MENÚ" 
-                    FontSize="10" FontWeight="Bold" Foreground="#999999" Margin="0,0,0,15"/>
+                        <!-- Bienvenida -->
+                        <TextBlock Text="Bienvenido," 
+                            FontSize="11" Foreground="#999999" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="TxtNombreUsuario" 
+                            FontSize="13" FontWeight="Bold" Foreground="#1a1a1a"
+                            TextWrapping="Wrap" Margin="0,0,0,30"/>
 
-                <StackPanel>
-                    <Button Content="🏠 Inicio" 
-                        Background="Transparent" Foreground="#1a1a1a"
-                        BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
-                        Margin="0,0,0,10" Padding="10,8" FontSize="12"
-                        Name="BtnInicio" Click="BtnInicio_Click"/>
+                        <!-- Menú -->
+                        <TextBlock Text="MENÚ" 
+                            FontSize="10" FontWeight="Bold" Foreground="#999999" Margin="0,0,0,15"/>
 
-                    <Button Content="📁 Programas" 
-                        Background="#00BCD4" Foreground="White"
-                        BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
-                        Margin="0,0,0,10" Padding="10,8" FontSize="12" FontWeight="Bold"
-                        Name="BtnProgramas" Click="BtnProgramas_Click"/>
+                        <StackPanel>
+                            <Button Content="🏠 Inicio" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnInicio" Click="BtnInicio_Click"/>
 
-                    <Button Content="⚙️ Configuración" 
-                        Background="Transparent" Foreground="#1a1a1a"
-                        BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
-                        Margin="0,0,0,10" Padding="10,8" FontSize="12"
-                        Name="BtnConfiguracion" Click="BtnConfiguracion_Click"/>
+                            <Button Content="📁 Programas" 
+                                Background="#00BCD4" Foreground="White"
+                                BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12" FontWeight="Bold"
+                                Name="BtnProgramas" Click="BtnProgramas_Click"/>
 
-                    <Button Content="📊 Reportes" 
-                        Background="Transparent" Foreground="#1a1a1a"
-                        BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
-                        Margin="0,0,0,10" Padding="10,8" FontSize="12"
-                        Name="BtnReportes" Click="BtnReportes_Click"/>
+                            <Button Content="👥 Clientes" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnClientes" Click="BtnClientes_Click"/>
 
-                    <Button Content="ℹ️ Acerca de" 
-                        Background="Transparent" Foreground="#1a1a1a"
-                        BorderThickness="0" HorizontalAlignment="Left" Cursor="Hand"
-                        Margin="0,0,0,10" Padding="10,8" FontSize="12"
-                        Name="BtnAcercaDe" Click="BtnAcercaDe_Click"/>
+                            <Button Content="🧑‍💼 Empleados" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnEmpleados" Click="BtnEmpleados_Click"/>
+
+                            <Button Content="🔐 Usuarios" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnUsuarios" Click="BtnUsuarios_Click"/>
+
+                            <Button Content="⚙️ Configuración" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnConfiguracion" Click="BtnConfiguracion_Click"/>
+
+                            <Button Content="📊 Reportes" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,10" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnReportes" Click="BtnReportes_Click"/>
+
+                            <Button Content="ℹ️ Acerca de" 
+                                Background="Transparent" Foreground="#1a1a1a"
+                                BorderThickness="0" HorizontalAlignment="Stretch" Cursor="Hand"
+                                Margin="0,0,0,15" Padding="10,8" FontSize="12"
+                                Style="{StaticResource BotonMenu}"
+                                Name="BtnAcercaDe" Click="BtnAcercaDe_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Botón Cerrar Sesión — siempre fijo y visible, fuera del scroll -->
+                <StackPanel Grid.Row="1" Margin="20,10,20,20">
+                    <Rectangle Height="2" Fill="#F5F5F5" Margin="0,0,0,15"/>
+                    <Button Content="🚪 CERRAR SESIÓN" 
+                        Background="#E63946" Foreground="White"
+                        Height="40" Name="BtnCerrarSesion" Click="BtnCerrarSesion_Click"
+                        Style="{StaticResource BotonCerrarSesion}"
+                        FontSize="12" FontWeight="Bold" Cursor="Hand"/>
                 </StackPanel>
-
-                <!-- Separador -->
-                <Rectangle Height="2" Fill="#F5F5F5" Margin="0,30,0,20"/>
-
-                <!-- Botón Cerrar Sesión -->
-                <Button Content="🚪 CERRAR SESIÓN" 
-                    Background="#E63946" Foreground="White"
-                    Height="40" Name="BtnCerrarSesion" Click="BtnCerrarSesion_Click"
-                    Margin="0,20,0,0" FontSize="12" FontWeight="Bold" Cursor="Hand"/>
-            </StackPanel>
+            </Grid>
         </Border>
 
         <!-- CONTENIDO PRINCIPAL -->

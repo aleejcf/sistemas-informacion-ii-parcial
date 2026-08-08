@@ -94,19 +94,41 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Models\Cliente.vb" />
+    <Compile Include="Models\Empleado.vb" />
     <Compile Include="Services\AuthService.vb" />
+    <Compile Include="Services\ClienteService.vb" />
     <Compile Include="Services\DatabaseConnection.vb" />
     <Compile Include="Services\EmailService.vb" />
+    <Compile Include="Services\EmpleadoService.vb" />
     <Compile Include="Services\ProgramLauncher.vb" />
+    <Compile Include="Services\UsuarioService.vb" />
     <Compile Include="Utilities\AppSettings.vb" />
+    <Compile Include="Utilities\GeneradorContrasena.vb" />
     <Compile Include="Utilities\Logger.vb" />
     <Compile Include="Utilities\MusicaService.vb" />
+    <Compile Include="Utilities\Permisos.vb" />
     <Compile Include="Utilities\SoundPlayer.vb" />
     <Compile Include="Utilities\TransicionVentana.vb" />
     <Compile Include="Utilities\Validator.vb" />
     <Compile Include="Utilities\WindowAcrylicHelper.vb" />
+    <Compile Include="Views\CambiarContrasenaObligatoriaView.xaml.vb">
+      <DependentUpon>CambiarContrasenaObligatoriaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ClienteEditarView.xaml.vb">
+      <DependentUpon>ClienteEditarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ClientesView.xaml.vb">
+      <DependentUpon>ClientesView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\DialogoBTP.xaml.vb">
       <DependentUpon>DialogoBTP.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\EmpleadoEditarView.xaml.vb">
+      <DependentUpon>EmpleadoEditarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\EmpleadosView.xaml.vb">
+      <DependentUpon>EmpleadosView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ForgotPasswordView.xaml.vb">
       <DependentUpon>ForgotPasswordView.xaml</DependentUpon>
@@ -123,6 +145,12 @@
     <Compile Include="Views\SplashView.xaml.vb">
       <DependentUpon>SplashView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\UsuarioEditarView.xaml.vb">
+      <DependentUpon>UsuarioEditarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\UsuariosView.xaml.vb">
+      <DependentUpon>UsuariosView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\WelcomeView.xaml.vb">
       <DependentUpon>WelcomeView.xaml</DependentUpon>
     </Compile>
@@ -130,7 +158,27 @@
       <DependentUpon>Application.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\CambiarContrasenaObligatoriaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ClienteEditarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ClientesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\DialogoBTP.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\EmpleadoEditarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\EmpleadosView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -153,6 +201,14 @@
     <Page Include="Views\SplashView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UsuarioEditarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\UsuariosView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\WelcomeView.xaml">
       <SubType>Designer</SubType>

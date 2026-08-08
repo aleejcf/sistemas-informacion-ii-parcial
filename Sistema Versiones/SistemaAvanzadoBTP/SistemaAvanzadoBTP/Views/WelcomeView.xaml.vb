@@ -6,11 +6,6 @@ Namespace SistemaAvanzadoBTP.Views
         Public Sub New()
             InitializeComponent()
         End Sub
-        Private Sub BtnRegistro_Click(sender As Object, e As RoutedEventArgs)
-            SoundPlayer.Click()
-            Dim register As New RegisterView()
-            Utilities.TransicionVentana.TransicionarA(Me, register)
-        End Sub
         Private Sub BtnLogin_Click(sender As Object, e As RoutedEventArgs)
             SoundPlayer.Click()
             Dim login As New LoginView()

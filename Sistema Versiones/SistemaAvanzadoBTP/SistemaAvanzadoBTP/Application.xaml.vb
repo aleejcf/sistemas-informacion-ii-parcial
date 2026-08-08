@@ -9,6 +9,10 @@ Namespace SistemaAvanzadoBTP
         Private Sub App_Startup(sender As Object, e As StartupEventArgs)
             Logger.Info("Sistema BTP Iniciando v2.0")
 
+            ' Deja lista la plantilla del correo en %APPDATA%. No configurarla no
+            ' rompe nada: sin credenciales el envio simplemente no se intenta.
+            AppSettings.CrearPlantillaCorreoSiFalta()
+
             If Not DatabaseConnection.PuedeConectar() Then
                 Logger.Error("Sin conexión a la base de datos al arrancar")
                 Views.DialogoBTP.MostrarError(
