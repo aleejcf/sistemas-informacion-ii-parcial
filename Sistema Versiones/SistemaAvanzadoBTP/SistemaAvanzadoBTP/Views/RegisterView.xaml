@@ -52,7 +52,9 @@
                     <PasswordBox x:Name="PwdContrasena" 
                         Margin="0,0,0,20" Height="35" Padding="15,10"
                         BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
-                        Background="Transparent" Foreground="#1a1a1a"/>
+                        Background="Transparent" Foreground="#1a1a1a"
+                        PasswordChanged="PwdContrasena_PasswordChanged"/>
+                    <TextBlock x:Name="TxtFortaleza" FontSize="11" Margin="0,3,0,0" />
 
                     <!-- Confirmar Contraseña -->
                     <TextBlock Text="Confirmar Contraseña" FontSize="12" FontWeight="Bold" 

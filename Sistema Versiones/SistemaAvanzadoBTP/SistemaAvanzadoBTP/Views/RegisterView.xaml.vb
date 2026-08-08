@@ -1,11 +1,10 @@
-﻿Imports System.Windows
+Imports System.Windows
 Imports System.Windows.Controls
 Imports System.Windows.Input
 Imports System.Windows.Media
-Imports SistemaAvanzadoBTP.Services
-Imports SistemaAvanzadoBTP.SistemaAvanzadoBTP.Services
 
 Namespace SistemaAvanzadoBTP.Views
+
     Partial Public Class RegisterView
         Inherits Window
 
@@ -13,68 +12,69 @@ Namespace SistemaAvanzadoBTP.Views
             InitializeComponent()
         End Sub
 
+        Private Sub PwdContrasena_PasswordChanged(sender As Object, e As RoutedEventArgs)
+            MostrarFortaleza(Validator.ValidarContrasena(PwdContrasena.Password))
+        End Sub
+
+        Private Sub MostrarFortaleza(resultado As Validator.ResultadoContrasena)
+            If TxtFortaleza Is Nothing Then Return
+            TxtFortaleza.Text = resultado.Mensaje
+            TxtFortaleza.Foreground = New SolidColorBrush(
+                If(resultado.Fortaleza = Validator.FortalezaContrasena.Fuerte,
+                   Color.FromRgb(76, 175, 80),
+                   If(resultado.Fortaleza = Validator.FortalezaContrasena.Media,
+                      Color.FromRgb(255, 152, 0),
+                      Color.FromRgb(230, 57, 70))))
+        End Sub
+
         Private Sub BtnRegistrar_Click(sender As Object, e As RoutedEventArgs)
-            ' Validar campos vacíos
-            If String.IsNullOrWhiteSpace(TxtNombreCompleto.Text) OrElse
-               String.IsNullOrWhiteSpace(TxtEmail.Text) OrElse
-               String.IsNullOrWhiteSpace(TxtUsuario.Text) OrElse
-               String.IsNullOrWhiteSpace(PwdContrasena.Password) OrElse
-               String.IsNullOrWhiteSpace(PwdConfirmar.Password) OrElse
-               String.IsNullOrWhiteSpace(TxtRespuesta.Text) Then
-                TxtMensaje.Text = "⚠️ Por favor completa todos los campos"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 255, 152, 0))
-                Return
+            If Not Validator.EsRequerido(TxtNombreCompleto.Text) OrElse
+               Not Validator.EsRequerido(TxtEmail.Text) OrElse
+               Not Validator.EsRequerido(TxtUsuario.Text) OrElse
+               Not Validator.EsRequerido(PwdContrasena.Password) OrElse
+               Not Validator.EsRequerido(PwdConfirmar.Password) OrElse
+               Not Validator.EsRequerido(TxtRespuesta.Text) Then
+                MostrarMensaje("⚠️ Por favor completa todos los campos", False) : Return
             End If
-
-            ' Validar que las contraseñas coincidan
-            If PwdContrasena.Password <> PwdConfirmar.Password Then
-                TxtMensaje.Text = "⚠️ Las contraseñas no coinciden"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+            If Not Validator.EsEmailValido(TxtEmail.Text) Then
+                MostrarMensaje("⚠️ El formato del email no es válido", False) : Return
             End If
-
-            ' Validar longitud de contraseña
-            If PwdContrasena.Password.Length < 6 Then
-                TxtMensaje.Text = "⚠️ La contraseña debe tener al menos 6 caracteres"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+            If Not Validator.EsNombreUsuarioValido(TxtUsuario.Text) Then
+                MostrarMensaje("⚠️ Usuario: mínimo 3 caracteres, solo letras, números, _ y .", False) : Return
             End If
-
-            ' Validar si el usuario o email ya existen
+            Dim resClave = Validator.ValidarContrasena(PwdContrasena.Password)
+            If Not resClave.EsValida Then
+                MostrarMensaje($"⚠️ {resClave.Mensaje}", False) : Return
+            End If
+            If Not Validator.ContrasenasCoinciden(PwdContrasena.Password, PwdConfirmar.Password) Then
+                MostrarMensaje("⚠️ Las contraseñas no coinciden", False) : Return
+            End If
             If AuthService.UsuarioExiste(TxtUsuario.Text, TxtEmail.Text) Then
-                TxtMensaje.Text = "⚠️ El usuario o email ya están registrados"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+                MostrarMensaje("⚠️ El usuario o email ya están registrados", False) : Return
             End If
-
-            ' Registrar usuario
             Dim pregunta As String = CType(CmbPregunta.SelectedItem, ComboBoxItem).Content.ToString()
-            Dim resultado As Boolean = AuthService.RegistrarUsuario(
-                TxtNombreCompleto.Text,
-                TxtEmail.Text,
-                TxtUsuario.Text,
-                PwdContrasena.Password,
-                pregunta,
-                TxtRespuesta.Text)
-
-            If resultado Then
-                TxtMensaje.Text = "✓ ¡Registro exitoso! Redirigiendo al login..."
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 76, 175, 80))
-
-                ' Esperar 2 segundos y redirigir
-                Dim timer As New Threading.DispatcherTimer()
-                AddHandler timer.Tick, Sub()
-                                           Dim login As New LoginView()
-                                           login.Show()
-                                           Me.Close()
-                                           timer.Stop()
-                                       End Sub
-                timer.Interval = New TimeSpan(0, 0, 2)
-                timer.Start()
+            Dim ok As Boolean = AuthService.RegistrarUsuario(
+                TxtNombreCompleto.Text, TxtEmail.Text, TxtUsuario.Text,
+                PwdContrasena.Password, pregunta, TxtRespuesta.Text)
+            If ok Then
+                MostrarMensaje("✓ ¡Registro exitoso! Redirigiendo...", True)
+                Dim t As New Threading.DispatcherTimer() With {.Interval = TimeSpan.FromSeconds(2)}
+                AddHandler t.Tick, Sub()
+                                       t.Stop()
+                                       Dim login As New LoginView()
+                                       login.Show()
+                                       Me.Close()
+                                   End Sub
+                t.Start()
             Else
-                TxtMensaje.Text = "✗ Error en el registro. Intenta de nuevo"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
+                MostrarMensaje("✗ Error en el registro. Intenta de nuevo", False)
             End If
+        End Sub
+
+        Private Sub MostrarMensaje(texto As String, esExito As Boolean)
+            TxtMensaje.Text = texto
+            TxtMensaje.Foreground = New SolidColorBrush(
+                If(esExito, Color.FromRgb(76, 175, 80), Color.FromRgb(230, 57, 70)))
         End Sub
 
         Private Sub BtnVolver_Click(sender As Object, e As RoutedEventArgs)
@@ -86,5 +86,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)
             Me.DragMove()
         End Sub
+
     End Class
+
 End Namespace

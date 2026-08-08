@@ -15,7 +15,7 @@
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
 
                     <!-- Logo -->
-                    <Image Source="C:\Users\Alejandro Calderon\Downloads\Compressed\Programas Alejandro Calderon\SistemaAvanzadoBTP\SistemaAvanzadoBTP\imagenes\btpi_black.png" 
+                    <Image Source="/Resources/btpi_black.png" 
                         Width="150" Height="150" HorizontalAlignment="Center" Margin="0,0,0,30"/>
 
                     <!-- Título -->

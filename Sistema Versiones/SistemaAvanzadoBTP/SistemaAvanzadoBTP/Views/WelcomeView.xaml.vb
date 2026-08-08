@@ -1,7 +1,8 @@
-﻿Imports System.Windows
+Imports System.Windows
 Imports System.Windows.Input
 
 Namespace SistemaAvanzadoBTP.Views
+
     Partial Public Class WelcomeView
         Inherits Window
 
@@ -28,5 +29,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)
             Me.DragMove()
         End Sub
+
     End Class
+
 End Namespace

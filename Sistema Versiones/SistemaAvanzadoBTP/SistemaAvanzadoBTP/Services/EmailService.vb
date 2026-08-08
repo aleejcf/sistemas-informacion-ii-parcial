@@ -1,81 +1,59 @@
-﻿Imports System
 Imports System.Net
 Imports System.Net.Mail
 Imports System.Threading.Tasks
 
-Namespace SistemaAvanzadoBTP.Services
-    Public Class EmailService
-        ' Las credenciales NO van escritas aquí. Estaban, y por eso esta versión
-        ' repartió una contraseña de aplicación de Gmail real dentro del código
-        ' fuente y dentro del .zip que se entregó con ella.
-        '
-        ' Se leen de variables de entorno, que es lo más simple que funciona sin
-        ' añadir dependencias a un proyecto ya entregado. Ojo: ponerlas en
-        ' App.config NO habría servido —las versiones posteriores lo hicieron y
-        ' siguió viajando con el proyecto—, porque App.config es parte del
-        ' proyecto y se entrega con él.
-        '
-        '   setx BTP_EMAIL_REMITENTE "tucorreo@gmail.com"
-        '   setx BTP_EMAIL_CLAVE     "tu contraseña de aplicación"
-        Private Shared ReadOnly SenderEmail As String =
-            If(Environment.GetEnvironmentVariable("BTP_EMAIL_REMITENTE"), "")
-        Private Shared ReadOnly AppPassword As String =
-            If(Environment.GetEnvironmentVariable("BTP_EMAIL_CLAVE"), "")
-        Private Const SmtpServer As String = "smtp.gmail.com"
-        Private Const SmtpPort As Integer = 587
+Public Class EmailService
 
-        Public Shared Async Function EnviarCodigoRecuperacion(emailDestino As String, codigo As String) As Task(Of Boolean)
-            ' Sin credenciales no se intenta el envío. Devuelve False, que es lo
-            ' que esta versión ya usaba para "no se pudo enviar".
-            If String.IsNullOrWhiteSpace(SenderEmail) OrElse String.IsNullOrWhiteSpace(AppPassword) Then
-                Return False
-            End If
-
-            Try
-                Using smtpClient As New SmtpClient(SmtpServer, SmtpPort)
-                    smtpClient.EnableSsl = True
-                    smtpClient.Credentials = New NetworkCredential(SenderEmail, AppPassword)
-
-                    Dim asunto As String = "Código de Recuperación de Contraseña - BTP Informática"
-                    Dim cuerpo As String = String.Format("
-                        <!DOCTYPE html>
-                        <html>
-                        <head>
-                            <style>
-                                body {{ font-family: Arial, sans-serif; background-color: #f4f4f4; }}
-                                .container {{ max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }}
-                                .header {{ color: #E63946; text-align: center; margin-bottom: 20px; }}
-                                .codigo {{ background: #00BCD4; color: white; font-size: 24px; font-weight: bold; text-align: center; padding: 15px; border-radius: 5px; margin: 20px 0; }}
-                                .footer {{ color: #999; text-align: center; font-size: 12px; margin-top: 20px; }}
-                            </style>
-                        </head>
-                        <body>
-                            <div class='container'>
-                                <div class='header'>
-                                    <h2>🔐 Recuperación de Contraseña</h2>
-                                </div>
-                                <p>Hola,</p>
-                                <p>Has solicitado recuperar tu contraseña. Usa el siguiente código para continuar:</p>
-                                <div class='codigo'>{0}</div>
-                                <p><strong>Este código expira en 30 minutos.</strong></p>
-                                <p>Si no solicitaste esto, ignora este correo.</p>
-                                <div class='footer'>
-                                    <p>© 2026 BTP Informática - Sistema Avanzado</p>
-                                </div>
-                            </div>
-                        </body>
-                        </html>", codigo)
-
-                    Using mailMessage As New MailMessage(SenderEmail, emailDestino, asunto, cuerpo)
-                        mailMessage.IsBodyHtml = True
-                        Await smtpClient.SendMailAsync(mailMessage)
-                        Return True
-                    End Using
+    Public Shared Async Function EnviarCodigoRecuperacion(emailDestino As String,
+                                                          codigo As String) As Task(Of Boolean)
+        If String.IsNullOrWhiteSpace(AppSettings.EmailRemitente) OrElse
+           String.IsNullOrWhiteSpace(AppSettings.EmailAppPassword) Then
+            Logger.Warning("EmailService: credenciales no configuradas en App.config")
+            Return False
+        End If
+        Try
+            Using smtp As New SmtpClient(AppSettings.EmailSmtpServer, AppSettings.EmailSmtpPuerto)
+                smtp.EnableSsl = True
+                smtp.Credentials = New NetworkCredential(AppSettings.EmailRemitente,
+                                                         AppSettings.EmailAppPassword)
+                Using mail As New MailMessage(AppSettings.EmailRemitente, emailDestino,
+                                              "Código de Recuperación — BTP Informática",
+                                              ConstruirEmailHtml(codigo))
+                    mail.IsBodyHtml = True
+                    Await smtp.SendMailAsync(mail)
                 End Using
-            Catch ex As Exception
-                System.Diagnostics.Debug.WriteLine($"Error enviando email: {ex.Message}")
-                Return False
-            End Try
-        End Function
-    End Class
-End Namespace
+            End Using
+            Logger.Info($"Email enviado a: {emailDestino}")
+            Return True
+        Catch ex As Exception
+            Logger.Error($"EmailService: fallo al enviar a {emailDestino}", ex)
+            Return False
+        End Try
+    End Function
+
+    Private Shared Function ConstruirEmailHtml(codigo As String) As String
+        Return $"<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'>
+<style>
+  body{{margin:0;padding:0;background:#f0f4f8;font-family:'Segoe UI',Arial,sans-serif;}}
+  .wrap{{max-width:520px;margin:30px auto;}}
+  .header{{background:linear-gradient(135deg,#E63946,#c62828);padding:30px;text-align:center;border-radius:12px 12px 0 0;}}
+  .header h1{{color:#fff;margin:0;font-size:22px;}}
+  .body{{background:#fff;padding:30px 36px;}}
+  .body p{{color:#444;line-height:1.6;margin:0 0 14px;}}
+  .code-box{{background:#00BCD4;border-radius:10px;text-align:center;padding:20px;margin:24px 0;}}
+  .code-box span{{color:#fff;font-size:34px;font-weight:700;letter-spacing:8px;}}
+  .notice{{background:#fff8e1;border-left:4px solid #FFC107;padding:12px 16px;border-radius:4px;font-size:13px;color:#795548;}}
+  .footer{{background:#f8f9fa;padding:18px;text-align:center;border-radius:0 0 12px 12px;font-size:12px;color:#999;}}
+</style></head>
+<body><div class='wrap'>
+  <div class='header'><h1>🔐 Recuperación de Contraseña</h1></div>
+  <div class='body'>
+    <p>Hola, usa el siguiente código para restablecer tu contraseña:</p>
+    <div class='code-box'><span>{codigo}</span></div>
+    <div class='notice'>⏱ Expira en <strong>30 minutos</strong>.</div>
+  </div>
+  <div class='footer'>© {DateTime.Now.Year} BTP Informática · Sistema Avanzado v2.0</div>
+</div></body></html>"
+    End Function
+
+End Class

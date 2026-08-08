@@ -1,8 +1,9 @@
-﻿Imports System.Windows.Threading
 Imports System.Windows
 Imports System.Windows.Input
+Imports System.Windows.Threading
 
 Namespace SistemaAvanzadoBTP.Views
+
     Partial Public Class SplashView
         Inherits Window
 
@@ -12,7 +13,7 @@ Namespace SistemaAvanzadoBTP.Views
             InitializeComponent()
             timer = New DispatcherTimer()
             AddHandler timer.Tick, AddressOf Timer_Tick
-            timer.Interval = New TimeSpan(0, 0, 3) ' 3 segundos
+            timer.Interval = New TimeSpan(0, 0, 3)
             timer.Start()
         End Sub
 
@@ -26,5 +27,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)
             Me.DragMove()
         End Sub
+
     End Class
+
 End Namespace

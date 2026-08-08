@@ -1,11 +1,9 @@
-﻿Imports System.Windows
+Imports System.Windows
 Imports System.Windows.Input
 Imports System.Windows.Media
-Imports SistemaAvanzadoBTP.Models
-Imports SistemaAvanzadoBTP.Services
-Imports SistemaAvanzadoBTP.SistemaAvanzadoBTP.Services
 
 Namespace SistemaAvanzadoBTP.Views
+
     Partial Public Class LoginView
         Inherits Window
 
@@ -14,7 +12,6 @@ Namespace SistemaAvanzadoBTP.Views
         End Sub
 
         Private Sub BtnIngresar_Click(sender As Object, e As RoutedEventArgs)
-            ' Validar campos vacíos
             If String.IsNullOrWhiteSpace(TxtUsuario.Text) OrElse
                String.IsNullOrWhiteSpace(PwdContrasena.Password) Then
                 TxtMensaje.Text = "⚠️ Completa usuario y contraseña"
@@ -22,17 +19,12 @@ Namespace SistemaAvanzadoBTP.Views
                 Return
             End If
 
-            ' Autenticar usuario
-            Dim usuario As SistemaAvanzadoBTP.Models.Usuario = AuthService.AutenticarUsuario(TxtUsuario.Text, PwdContrasena.Password)
+            Dim usuario As Usuario = AuthService.AutenticarUsuario(TxtUsuario.Text, PwdContrasena.Password)
 
             If usuario IsNot Nothing Then
                 TxtMensaje.Text = "✓ ¡Bienvenido!"
                 TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 76, 175, 80))
-
-                ' Guardar usuario en sesión
                 Application.Current.Properties("UsuarioActual") = usuario
-
-                ' Esperar 1.5 segundos y redirigir
                 Dim timer As New Threading.DispatcherTimer()
                 AddHandler timer.Tick, Sub()
                                            Dim main As New MainView()
@@ -63,5 +55,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)
             Me.DragMove()
         End Sub
+
     End Class
+
 End Namespace

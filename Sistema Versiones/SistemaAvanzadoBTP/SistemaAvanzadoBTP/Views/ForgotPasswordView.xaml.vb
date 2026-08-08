@@ -1,11 +1,10 @@
-﻿Imports System.Threading.Tasks
+Imports System.Threading.Tasks
 Imports System.Windows
 Imports System.Windows.Input
 Imports System.Windows.Media
-Imports SistemaAvanzadoBTP.Services
-Imports SistemaAvanzadoBTP.SistemaAvanzadoBTP.Services
 
 Namespace SistemaAvanzadoBTP.Views
+
     Partial Public Class ForgotPasswordView
         Inherits Window
 
@@ -14,82 +13,46 @@ Namespace SistemaAvanzadoBTP.Views
         End Sub
 
         Private Async Sub BtnEnviarCodigo_Click(sender As Object, e As RoutedEventArgs)
-            ' Validar email
             If String.IsNullOrWhiteSpace(TxtEmail.Text) Then
-                TxtMensaje.Text = "⚠️ Ingresa tu email"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 255, 152, 0))
-                Return
+                MostrarMensaje("⚠️ Ingresa tu email", False) : Return
             End If
-
-            ' Validar formato de email
-            If Not AuthService.ValidarEmail(TxtEmail.Text) Then
-                TxtMensaje.Text = "⚠️ Email inválido"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+            If Not Validator.EsEmailValido(TxtEmail.Text) Then
+                MostrarMensaje("⚠️ Email inválido", False) : Return
             End If
-
-            ' Generar código
             Dim codigo As String = AuthService.GenerarCodigoRecuperacion(TxtEmail.Text)
-
             If codigo IsNot Nothing Then
-                ' Enviar email
                 Dim resultado As Boolean = Await EmailService.EnviarCodigoRecuperacion(TxtEmail.Text, codigo)
-
                 If resultado Then
-                    TxtMensaje.Text = "✓ Código enviado a tu email"
-                    TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 76, 175, 80))
-
-                    ' Mostrar campos de recuperación
+                    MostrarMensaje("✓ Código enviado a tu email", True)
                     PnlCodigo.Visibility = Windows.Visibility.Visible
                     BtnRestablecerContrasena.Visibility = Windows.Visibility.Visible
                     BtnEnviarCodigo.IsEnabled = False
                 Else
-                    TxtMensaje.Text = "✗ Error al enviar el email"
-                    TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
+                    MostrarMensaje("✗ Error al enviar el email", False)
                 End If
             Else
-                TxtMensaje.Text = "✗ Email no registrado"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
+                MostrarMensaje("✗ Email no registrado", False)
             End If
         End Sub
 
         Private Sub BtnRestablecerContrasena_Click(sender As Object, e As RoutedEventArgs)
-            ' Validar campos
             If String.IsNullOrWhiteSpace(TxtCodigo.Text) OrElse
                String.IsNullOrWhiteSpace(PwdNueva.Password) OrElse
                String.IsNullOrWhiteSpace(PwdConfirmarNueva.Password) Then
-                TxtMensaje.Text = "⚠️ Completa todos los campos"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 255, 152, 0))
-                Return
+                MostrarMensaje("⚠️ Completa todos los campos", False) : Return
             End If
-
-            ' Validar que las contraseñas coincidan
             If PwdNueva.Password <> PwdConfirmarNueva.Password Then
-                TxtMensaje.Text = "⚠️ Las contraseñas no coinciden"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+                MostrarMensaje("⚠️ Las contraseñas no coinciden", False) : Return
             End If
-
-            ' Validar longitud
-            If PwdNueva.Password.Length < 6 Then
-                TxtMensaje.Text = "⚠️ La contraseña debe tener al menos 6 caracteres"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+            Dim resClave = Validator.ValidarContrasena(PwdNueva.Password)
+            If Not resClave.EsValida Then
+                MostrarMensaje($"⚠️ {resClave.Mensaje}", False) : Return
             End If
-
-            ' Verificar código
             If Not AuthService.VerificarCodigoRecuperacion(TxtEmail.Text, TxtCodigo.Text) Then
-                TxtMensaje.Text = "✗ Código inválido o expirado"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
-                Return
+                MostrarMensaje("✗ Código inválido o expirado", False) : Return
             End If
-
-            ' Restablecer contraseña
             If AuthService.RestablecerContrasena(TxtEmail.Text, PwdNueva.Password) Then
-                TxtMensaje.Text = "✓ Contraseña restablecida. Redirigiendo..."
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 76, 175, 80))
-
-                ' Esperar y redirigir
+                MostrarMensaje("✓ Contraseña restablecida. Redirigiendo...", True)
                 Dim timer As New Threading.DispatcherTimer()
                 AddHandler timer.Tick, Sub()
                                            Dim login As New LoginView()
@@ -100,9 +63,14 @@ Namespace SistemaAvanzadoBTP.Views
                 timer.Interval = New TimeSpan(0, 0, 2)
                 timer.Start()
             Else
-                TxtMensaje.Text = "✗ Error al restablecer la contraseña"
-                TxtMensaje.Foreground = New SolidColorBrush(Color.FromArgb(255, 230, 57, 70))
+                MostrarMensaje("✗ Error al restablecer la contraseña", False)
             End If
+        End Sub
+
+        Private Sub MostrarMensaje(texto As String, esExito As Boolean)
+            TxtMensaje.Text = texto
+            TxtMensaje.Foreground = New SolidColorBrush(
+                If(esExito, Color.FromArgb(255, 76, 175, 80), Color.FromArgb(255, 230, 57, 70)))
         End Sub
 
         Private Sub BtnVolver_Click(sender As Object, e As RoutedEventArgs)
@@ -114,5 +82,7 @@ Namespace SistemaAvanzadoBTP.Views
         Private Sub Window_MouseDown(sender As Object, e As MouseButtonEventArgs)
             Me.DragMove()
         End Sub
+
     End Class
+
 End Namespace

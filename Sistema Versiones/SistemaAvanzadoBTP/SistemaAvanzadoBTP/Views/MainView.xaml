@@ -18,8 +18,8 @@
         <Border Grid.Column="0" Background="White" Padding="20">
             <StackPanel>
                 <!-- Logo y Título -->
-                <Image Source="C:\Users\Alejandro Calderon\Downloads\Compressed\Programas Alejandro Calderon\SistemaAvanzadoBTP\SistemaAvanzadoBTP\imagenes\btpi_black.png" 
-                    Width="150" Height="150" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                <Image Source="/Resources/btpi_black.png" 
+                        Width="150" Height="150" Margin="0,0,0,20" HorizontalAlignment="Center"/>
 
                 <TextBlock Text="BTP" 
                     FontSize="24" FontWeight="Bold" Foreground="#E63946"
@@ -174,6 +174,13 @@
                     </StackPanel>
                 </Border>
             </StackPanel>
+        </Border>
+        <Border x:Name="BrdNotificacion" Visibility="Collapsed"
+        VerticalAlignment="Bottom" HorizontalAlignment="Center"
+        Margin="0,0,0,24" CornerRadius="8" Padding="22,12"
+        Panel.ZIndex="99">
+            <TextBlock x:Name="TxtNotificacion" Foreground="White"
+               FontSize="14" FontWeight="SemiBold"/>
         </Border>
     </Grid>
 </Window>

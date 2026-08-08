@@ -10,8 +10,8 @@
     <Grid Background="#1a1a1a">
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
             <!-- Logo -->
-            <Image Source="C:\Users\Alejandro Calderon\Downloads\Compressed\Programas Alejandro Calderon\SistemaAvanzadoBTP\SistemaAvanzadoBTP\imagenes\btpi_white.png" 
-                Width="200" Height="200" Margin="0,0,0,30"/>
+            <Image Source="/Resources/btpi_white.png" 
+                   Width="200" Height="200" Margin="0,0,0,30"/>
 
             <!-- Texto -->
             <TextBlock Text="BTP INFORMÁTICA" 
