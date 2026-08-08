@@ -1,0 +1,72 @@
+﻿<Window x:Class="SistemaAvanzadoBTP.Views.LoginView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Iniciar Sesión" Height="600" Width="500"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    Background="#1a1a1a"
+    AllowsTransparency="False"
+    MouseDown="Window_MouseDown">
+
+    <Grid Background="#1a1a1a">
+        <Border Background="White" CornerRadius="15" 
+            Width="450" Height="529" Padding="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+                <!-- Encabezado -->
+                <TextBlock Text="INICIAR SESIÓN" 
+                    FontSize="28" FontWeight="Bold" Foreground="#E63946"
+                    TextAlignment="Center" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Ingresa tus credenciales" 
+                    FontSize="12" Foreground="#1a1a1a"
+                    TextAlignment="Center" Opacity="0.6" Margin="0,0,0,40"/>
+
+                <!-- Usuario -->
+                <TextBlock Text="Usuario" FontSize="12" FontWeight="Bold" 
+                    Foreground="#1a1a1a" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtUsuario" 
+                    Margin="0,0,0,25" Height="35" Padding="15,10"
+                    BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
+                    Background="Transparent" Foreground="#1a1a1a"/>
+
+                <!-- Contraseña -->
+                <TextBlock Text="Contraseña" FontSize="12" FontWeight="Bold" 
+                    Foreground="#1a1a1a" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="PwdContrasena" 
+                    Margin="0,0,0,20" Height="35" Padding="15,10"
+                    BorderThickness="0,0,0,2" BorderBrush="#00BCD4"
+                    Background="Transparent" Foreground="#1a1a1a"/>
+
+                <!-- Olvidaste contraseña -->
+                <Button Content="¿Olvidaste tu contraseña?" 
+                    Background="Transparent"
+                    Foreground="#00BCD4"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Margin="0,0,0,30"
+                    HorizontalAlignment="Right"
+                    Name="BtnOlvideContrasena"
+                    Click="BtnOlvideContrasena_Click"
+                    FontSize="11"/>
+
+                <!-- Botones -->
+                <StackPanel>
+                    <Button Content="🔑 INGRESAR" 
+                        Background="#00BCD4" Foreground="White"
+                        Height="45" Name="BtnIngresar" Click="BtnIngresar_Click" 
+                        Margin="0,0,0,15" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+
+                    <Button Content="← VOLVER" 
+                        Background="#CCCCCC" Foreground="#1a1a1a"
+                        Height="45" Name="BtnVolver" Click="BtnVolver_Click"
+                        FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                </StackPanel>
+
+                <!-- Mensaje de estado -->
+                <TextBlock x:Name="TxtMensaje" 
+                    FontSize="11" TextAlignment="Center" Margin="0,20,0,0"
+                    Foreground="#E63946" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
