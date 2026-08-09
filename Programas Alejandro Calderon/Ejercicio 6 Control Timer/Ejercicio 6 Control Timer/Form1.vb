@@ -75,7 +75,8 @@
     Private WithEvents btnSalirFlotante As New Button
 
     Private Sub AgregarBotonSalir(sender As Object, e As EventArgs) Handles MyBase.Load
-        btnSalirFlotante.Text = "✕"
+        btnSalirFlotante.Text = "X"
+        btnSalirFlotante.Font = New Font("Segoe UI", 10, FontStyle.Bold)
         btnSalirFlotante.Size = New Size(28, 24)
         btnSalirFlotante.Location = New Point(Me.ClientSize.Width - 34, 6)
         btnSalirFlotante.Anchor = AnchorStyles.Top Or AnchorStyles.Right
