@@ -1,14 +1,13 @@
 name: BTP · Compilar
 
 # BTP todavía no tiene proyecto de pruebas, así que este workflow solo
-# compila. Vive en migracion/btp-sdk-style porque esta rama (SDK-style sobre
-# .NET 9) todavía no se fusionó a master (clásico sobre .NET Framework 4.7.2).
+# compila.
 on:
   push:
-    branches: [ migracion/btp-sdk-style ]
+    branches: [ master ]
     paths: [ 'Sistema Versiones/SistemaAvanzadoBTP/**', '.github/workflows/btp-compilar.yml' ]
   pull_request:
-    branches: [ migracion/btp-sdk-style ]
+    branches: [ master ]
   workflow_dispatch:
 
 jobs:
