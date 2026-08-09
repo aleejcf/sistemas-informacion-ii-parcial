@@ -1,0 +1,35 @@
+name: BTP · Compilar
+
+# BTP todavía no tiene proyecto de pruebas, así que este workflow solo
+# compila. Vive en migracion/btp-sdk-style porque esta rama (SDK-style sobre
+# .NET 9) todavía no se fusionó a master (clásico sobre .NET Framework 4.7.2).
+on:
+  push:
+    branches: [ migracion/btp-sdk-style ]
+    paths: [ 'Sistema Versiones/SistemaAvanzadoBTP/**', '.github/workflows/btp-compilar.yml' ]
+  pull_request:
+    branches: [ migracion/btp-sdk-style ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar BTP
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: Sistema Versiones/SistemaAvanzadoBTP
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore SistemaAvanzadoBTP.sln
+
+      - name: Compilar el sistema WPF
+        run: dotnet build SistemaAvanzadoBTP.sln --no-restore --configuration Release

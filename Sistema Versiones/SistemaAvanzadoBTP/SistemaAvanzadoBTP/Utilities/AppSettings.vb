@@ -17,7 +17,13 @@ Public Module AppSettings
 
     Public ReadOnly Property ConnectionString As String
         Get
-            Return $"Server={DbServer};Database={DbDatabase};Integrated Security=True;Pooling=True;Min Pool Size=1;Max Pool Size=10;"
+            ' TrustServerCertificate=True: Microsoft.Data.SqlClient, a diferencia del
+            ' System.Data.SqlClient de antes, exige TLS válido por defecto (Encrypt=True
+            ' implícito). Un SQL Server local con certificado autofirmado no lo pasa, y
+            ' sin esto la conexión falla con "cadena de certificación no es de confianza"
+            ' aunque el servidor esté disponible y las credenciales sean correctas.
+            Return $"Server={DbServer};Database={DbDatabase};Integrated Security=True" &
+                   $";TrustServerCertificate=True;Pooling=True;Min Pool Size=1;Max Pool Size=10;"
         End Get
     End Property
 

@@ -1,6 +1,6 @@
 Imports System.Collections.Generic
 Imports System.Data
-Imports System.Data.SqlClient
+Imports Microsoft.Data.SqlClient
 
 ''' <summary>
 ''' Capa de servicio para la tabla Empleados. Encapsula todas las consultas SQL
