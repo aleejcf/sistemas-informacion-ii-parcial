@@ -63,4 +63,20 @@
     <Resource Include="Resources\exito.wav" />
   </ItemGroup>
 
+  <!-- ProgramasRuta (Utilities\AppSettings.vb) espera encontrar los ejercicios
+       junto al .exe, en una carpeta "Programas Alejandro Calderon". Antes se
+       copiaba a mano a bin\Debug; con la carpeta de salida ahora anidada bajo
+       net9.0-windows esa copia manual habría que rehacerla cada vez, y un
+       "Limpiar solución" se la llevaría por delante sin avisar.
+
+       Copiar la carpeta real de ejercicios (..\..\..\Programas Alejandro
+       Calderon) tal cual, con la ruta interna de cada uno
+       (Ejercicio\Proyecto\bin\Debug\net9.0-windows\...), anidada dentro de la
+       propia salida de BTP superaba el límite de Windows de 260 caracteres
+       por ruta -pasó de verdad, MSB3021-. El script aplana cada ejercicio a
+       una sola carpeta con el .exe más reciente y lo que necesita al lado. -->
+  <Target Name="CopiarProgramasEjercicios" AfterTargets="Build">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)CopiarEjercicios.ps1&quot; -Origen &quot;$(ProjectDir)..\..\..\Programas Alejandro Calderon&quot; -Destino &quot;$(TargetDir)Programas Alejandro Calderon&quot;" />
+  </Target>
+
 </Project>
