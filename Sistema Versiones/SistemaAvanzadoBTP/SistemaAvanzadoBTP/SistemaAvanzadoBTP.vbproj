@@ -1,288 +1,66 @@
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{4343250B-0299-4B51-9228-CD2F1721A293}</ProjectGuid>
-    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
     <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
     <RootNamespace>SistemaAvanzadoBTP</RootNamespace>
-    <AssemblyName>SistemaAvanzadoBTP</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <MyType>Custom</MyType>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <Deterministic>true</Deterministic>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <DefineDebug>true</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <IncrementalBuild>true</IncrementalBuild>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DocumentationFile>SistemaAvanzadoBTP.xml</DocumentationFile>
-    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <DebugSymbols>false</DebugSymbols>
-    <DefineDebug>false</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <IncrementalBuild>false</IncrementalBuild>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>SistemaAvanzadoBTP.xml</DocumentationFile>
-    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OptionExplicit>On</OptionExplicit>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OptionCompare>Binary</OptionCompare>
-  </PropertyGroup>
-  <PropertyGroup>
+    <UseWPF>true</UseWPF>
     <OptionStrict>Off</OptionStrict>
-  </PropertyGroup>
-  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
     <OptionInfer>On</OptionInfer>
-  </PropertyGroup>
-  <PropertyGroup>
     <ApplicationIcon>btpi.ico</ApplicationIcon>
+
+    <AssemblyTitle>SistemaAvanzadoBTP</AssemblyTitle>
+    <Product>SistemaAvanzadoBTP</Product>
   </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="BCrypt-Net-Next, Version=4.2.0.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
-      <HintPath>..\packages\BCrypt.Net-Next.4.2.0\lib\net472\BCrypt-Net-Next.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data.SqlClient, Version=4.6.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Data.SqlClient.4.9.1\lib\net462\System.Data.SqlClient.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xaml">
-      <RequiredTargetFramework>4.0</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="WindowsBase" />
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
-    <Reference Include="System.Net.Http" />
-  </ItemGroup>
-  <ItemGroup>
-    <ApplicationDefinition Include="Application.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </ApplicationDefinition>
-    <Compile Include="Models\Cliente.vb" />
-    <Compile Include="Models\Empleado.vb" />
-    <Compile Include="Services\AuthService.vb" />
-    <Compile Include="Services\ClienteService.vb" />
-    <Compile Include="Services\DatabaseConnection.vb" />
-    <Compile Include="Services\EmailService.vb" />
-    <Compile Include="Services\EmpleadoService.vb" />
-    <Compile Include="Services\ProgramLauncher.vb" />
-    <Compile Include="Services\UsuarioService.vb" />
-    <Compile Include="Utilities\AppSettings.vb" />
-    <Compile Include="Utilities\GeneradorContrasena.vb" />
-    <Compile Include="Utilities\Logger.vb" />
-    <Compile Include="Utilities\MusicaService.vb" />
-    <Compile Include="Utilities\Permisos.vb" />
-    <Compile Include="Utilities\SoundPlayer.vb" />
-    <Compile Include="Utilities\TransicionVentana.vb" />
-    <Compile Include="Utilities\Validator.vb" />
-    <Compile Include="Utilities\WindowAcrylicHelper.vb" />
-    <Compile Include="Views\CambiarContrasenaObligatoriaView.xaml.vb">
-      <DependentUpon>CambiarContrasenaObligatoriaView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\ClienteEditarView.xaml.vb">
-      <DependentUpon>ClienteEditarView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\ClientesView.xaml.vb">
-      <DependentUpon>ClientesView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\DialogoBTP.xaml.vb">
-      <DependentUpon>DialogoBTP.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\EmpleadoEditarView.xaml.vb">
-      <DependentUpon>EmpleadoEditarView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\EmpleadosView.xaml.vb">
-      <DependentUpon>EmpleadosView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\ForgotPasswordView.xaml.vb">
-      <DependentUpon>ForgotPasswordView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\LoginView.xaml.vb">
-      <DependentUpon>LoginView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\MainView.xaml.vb">
-      <DependentUpon>MainView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\RegisterView.xaml.vb">
-      <DependentUpon>RegisterView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\SplashView.xaml.vb">
-      <DependentUpon>SplashView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\UsuarioEditarView.xaml.vb">
-      <DependentUpon>UsuarioEditarView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\UsuariosView.xaml.vb">
-      <DependentUpon>UsuariosView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\WelcomeView.xaml.vb">
-      <DependentUpon>WelcomeView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Application.xaml.vb">
-      <DependentUpon>Application.xaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Page Include="Views\CambiarContrasenaObligatoriaView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\ClienteEditarView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\ClientesView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\DialogoBTP.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\EmpleadoEditarView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\EmpleadosView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\ForgotPasswordView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\LoginView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\MainView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\RegisterView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\SplashView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\UsuarioEditarView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\UsuariosView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\WelcomeView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Import Include="System.Threading.Tasks" />
-    <Import Include="System.Linq" />
-    <Import Include="System.Xml.Linq" />
-    <Import Include="Microsoft.VisualBasic" />
-    <Import Include="System" />
-    <Import Include="System.Collections" />
-    <Import Include="System.Collections.Generic" />
-    <Import Include="System.Diagnostics" />
     <Import Include="System.Windows" />
     <Import Include="System.Windows.Controls" />
     <Import Include="System.Windows.Data" />
     <Import Include="System.Windows.Documents" />
     <Import Include="System.Windows.Input" />
-    <Import Include="System.Windows.Shapes" />
     <Import Include="System.Windows.Media" />
     <Import Include="System.Windows.Media.Imaging" />
     <Import Include="System.Windows.Navigation" />
+    <Import Include="System.Windows.Shapes" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="Models\Usuario.vb" />
-    <Compile Include="My Project\AssemblyInfo.vb">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="My Project\MyExtensions\MyWpfExtension.vb">
-      <VBMyExtensionTemplateID>Microsoft.VisualBasic.WPF.MyExtension</VBMyExtensionTemplateID>
-      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
-    </Compile>
-    <Compile Include="My Project\Resources.Designer.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="My Project\Settings.Designer.vb">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-    <EmbeddedResource Include="My Project\Resources.resx">
-      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
-      <CustomToolNamespace>My.Resources</CustomToolNamespace>
-    </EmbeddedResource>
-    <None Include="My Project\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
-    </None>
-    <None Include="packages.config" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <!-- ConfigurationManager.AppSettings no viene incluido en .NET moderno como
+         venía en .NET Framework; este paquete lo restaura sin tocar AppSettings.vb
+         ni App.config. -->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.13" />
   </ItemGroup>
+
   <ItemGroup>
-    <None Include="App.config" />
+    <!-- App.config no necesita declararse: el SDK lo detecta por el nombre y
+         genera SistemaAvanzadoBTP.dll.config en la salida -el nombre que
+         ConfigurationManager busca en .NET moderno, distinto del .exe.config
+         de .NET Framework-. -->
+
+    <!-- musica_fondo.MP3 no viene incluido (ver .gitignore): colócalo aquí
+         (Resources\musica_fondo.MP3) para activar la música de fondo. -->
+    <None Update="Resources\musica_fondo.MP3" CopyToOutputDirectory="Always" />
+    <None Update="Redist\windowsdesktop-runtime-10.0.9-win-x64.exe" CopyToOutputDirectory="Always" />
   </ItemGroup>
-  <ItemGroup />
+
   <ItemGroup>
+    <None Remove="btpi.ico" />
+    <None Remove="Resources\btpi_black.png" />
+    <None Remove="Resources\btpi_white.png" />
+    <None Remove="Resources\click.wav" />
+    <None Remove="Resources\error.wav" />
+    <None Remove="Resources\exito.wav" />
+    <Resource Include="btpi.ico" />
     <Resource Include="Resources\btpi_black.png" />
     <Resource Include="Resources\btpi_white.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Resources\musica_fondo.MP3">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Resource Include="Resources\exito.wav" />
-    <Resource Include="btpi.ico" />
-    <Content Include="Redist\windowsdesktop-runtime-10.0.9-win-x64.exe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <Resource Include="Resources\click.wav" />
     <Resource Include="Resources\error.wav" />
+    <Resource Include="Resources\exito.wav" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+
 </Project>

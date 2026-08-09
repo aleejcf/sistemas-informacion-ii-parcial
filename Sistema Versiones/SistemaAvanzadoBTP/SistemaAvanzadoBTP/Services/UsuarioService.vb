@@ -1,6 +1,6 @@
 Imports System.Collections.Generic
 Imports System.Data
-Imports System.Data.SqlClient
+Imports Microsoft.Data.SqlClient
 
 ''' <summary>
 ''' Capa de servicio para la GESTIÓN de la tabla Usuarios (listar, buscar, editar datos
