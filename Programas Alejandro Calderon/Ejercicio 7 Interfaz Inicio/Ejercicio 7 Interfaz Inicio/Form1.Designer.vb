@@ -58,6 +58,8 @@ Partial Class Form1
         Controls.Add(btningresar)
         Font = New Font("Berlin Sans FB", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Name = "Form1"
+        StartPosition = FormStartPosition.CenterScreen
+        FormBorderStyle = FormBorderStyle.None
         Text = "Form1"
         ResumeLayout(False)
     End Sub

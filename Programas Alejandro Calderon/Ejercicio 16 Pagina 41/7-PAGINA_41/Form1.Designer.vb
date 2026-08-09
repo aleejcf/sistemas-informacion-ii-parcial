@@ -280,6 +280,8 @@ Partial Class Form1
         Me.ForeColor = System.Drawing.Color.White
         Me.Margin = New System.Windows.Forms.Padding(5, 4, 5, 4)
         Me.Name = "Form1"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Text = "Calculo de Sueldo Neto"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()

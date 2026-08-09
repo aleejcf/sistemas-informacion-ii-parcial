@@ -43,12 +43,47 @@ Get-ChildItem -Path $Origen -Directory | ForEach-Object {
     $destinoEjercicio = Join-Path $Destino $nombreEjercicio
     New-Item -ItemType Directory -Force -Path $destinoEjercicio | Out-Null
 
-    # Todo lo que esta junto al .exe -dll, runtimeconfig.json, deps.json- hace
-    # falta para correrlo; el resto de la carpeta (codigo fuente, obj) no.
+    # El filtro del robocopy de abajo solo controla lo que ENTRA. Si el
+    # destino ya tenia un build de una copia anterior con otro nombre base
+    # -ej. un AssemblyName viejo, como le paso al Ejercicio 9- ese build
+    # se queda ahi para siempre sin este paso, y GetFiles(...)(0) en
+    # ProgramLauncher puede terminar abriendo el exe viejo en vez del
+    # vigente. Se limpia todo lo que no sea del build actual antes de copiar.
+    # Con reintentos: un archivo bloqueado un instante por OneDrive no debe
+    # dejar basura de un build viejo tirada para siempre.
+    # OJO: comparar por .BaseName no sirve para "X.runtimeconfig.json" o
+    # "X.deps.json" -el BaseName de PowerShell solo quita la ULTIMA
+    # extension, asi que da "X.runtimeconfig" y "X.deps", nunca "X"-. Con
+    # BaseName estos dos archivos del build VIGENTE se veian como basura y
+    # se borraban y volvian a copiar en cada compilacion. Comparar por
+    # prefijo de nombre es lo mismo que usa el filtro del robocopy de abajo.
+    $prefijoVigente = "$($exe.BaseName)."
+    Get-ChildItem -Path $destinoEjercicio -File -ErrorAction SilentlyContinue |
+        Where-Object { -not $_.Name.StartsWith($prefijoVigente) } |
+        ForEach-Object {
+            # $_ dentro del catch pasa a ser el error, no el archivo -por
+            # eso se guarda la ruta aparte antes de entrar al try/catch-.
+            $archivoViejo = $_.FullName
+            for ($intento = 1; $intento -le 5; $intento++) {
+                try {
+                    Remove-Item $archivoViejo -Force -ErrorAction Stop
+                    break
+                } catch {
+                    if ($intento -eq 5) {
+                        Write-Warning "CopiarEjercicios: no se pudo borrar '$archivoViejo' (quedo bloqueado)"
+                    } else {
+                        Start-Sleep -Milliseconds 400
+                    }
+                }
+            }
+        }
+
+    # Solo los archivos CON EL MISMO NOMBRE BASE que el .exe elegido -dll,
+    # runtimeconfig.json, deps.json-, no toda la carpeta.
     # /R:10 /W:2: hasta 10 reintentos con 2 segundos de espera si un archivo
     # todavia esta bajando de OneDrive. Los codigos de salida 0-7 de robocopy
     # son exito -0 no significa "no hizo nada", es la rareza de robocopy-.
-    robocopy $exe.DirectoryName $destinoEjercicio /R:10 /W:2 /NFL /NDL /NJH /NJS | Out-Null
+    robocopy $exe.DirectoryName $destinoEjercicio "$($exe.BaseName).*" /R:10 /W:2 /NFL /NDL /NJH /NJS | Out-Null
     if ($LASTEXITCODE -ge 8) {
         Write-Warning "CopiarEjercicios: '$nombreEjercicio' fallo (robocopy salio con $LASTEXITCODE)"
     }

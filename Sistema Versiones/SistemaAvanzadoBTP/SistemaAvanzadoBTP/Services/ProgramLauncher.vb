@@ -61,18 +61,32 @@ Namespace SistemaAvanzadoBTP
                 Return False
             End If
 
-            ' Verificar si el ejecutable necesita .NET moderno (Core/5+) y si el runtime está instalado
-            If RequiereRuntimeModerno(rutaEjecutable) Then
-                If Not TieneRuntimeNet10() Then
-                    Logger.Warning("Runtime .NET no detectado. Iniciando instalación automática...")
+            ' Verificar si el ejecutable necesita .NET moderno (Core/5+) y si esa
+            ' version concreta del runtime esta instalada -no basta con "algo"
+            ' moderno: un exe de net9.0 no arranca con solo el 10 instalado si
+            ' 9 no esta, porque el roll-forward de .NET no cruza mayor version-.
+            Dim versionRequerida As Integer? = VersionRuntimeRequerida(rutaEjecutable)
+            If versionRequerida.HasValue AndAlso Not TieneRuntimeInstalado(versionRequerida.Value) Then
+                Logger.Warning($"Runtime .NET {versionRequerida.Value} no detectado.")
 
+                If versionRequerida.Value = 10 Then
+                    ' Solo el instalador de la 10 viene empaquetado con BTP.
+                    Logger.Info("Iniciando instalación automática...")
                     Dim instalado As Boolean = InstalarRuntimeNet10()
                     If Not instalado Then
                         Logger.Error("No se pudo instalar el runtime .NET automáticamente")
                         Return False
                     End If
-
                     Logger.Info("Runtime instalado correctamente. Continuando con el lanzamiento.")
+                Else
+                    Logger.Error($"Falta el runtime .NET {versionRequerida.Value} y BTP no trae instalador para esa versión")
+                    Views.DialogoBTP.MostrarError(
+                        $"Este programa necesita el componente .NET {versionRequerida.Value} Desktop Runtime," &
+                        " que no está instalado." & vbCrLf & vbCrLf &
+                        $"Instálalo desde https://dotnet.microsoft.com/download/dotnet/{versionRequerida.Value}.0" &
+                        " y vuelve a intentarlo.",
+                        "Componente faltante")
+                    Return False
                 End If
             End If
 
@@ -91,20 +105,23 @@ Namespace SistemaAvanzadoBTP
 
         ' ── Detección y manejo del runtime .NET ────────────────────────
 
-        Private Shared Function RequiereRuntimeModerno(rutaEjecutable As String) As Boolean
-            Return rutaEjecutable.Contains("net10.0") OrElse
-                   rutaEjecutable.Contains("net9.0") OrElse
-                   rutaEjecutable.Contains("net8.0") OrElse
-                   rutaEjecutable.Contains("net7.0") OrElse
-                   rutaEjecutable.Contains("net6.0")
+        ''' <summary>Nothing si es un proyecto clásico de .NET Framework (esos no
+        ''' pasan por ninguno de estos chequeos). Si es SDK-style, la versión
+        ''' mayor que pide -sacada de la carpeta "netX.0-windows" de la ruta-,
+        ''' que es la que hay que tener instalada, no cualquier versión moderna:
+        ''' el roll-forward de .NET no cruza de una versión mayor a otra.</summary>
+        Private Shared Function VersionRuntimeRequerida(rutaEjecutable As String) As Integer?
+            Dim m = System.Text.RegularExpressions.Regex.Match(rutaEjecutable, "net(\d+)\.0-windows")
+            If Not m.Success Then Return Nothing
+            Return Integer.Parse(m.Groups(1).Value)
         End Function
 
-        Private Shared Function TieneRuntimeNet10() As Boolean
+        Private Shared Function TieneRuntimeInstalado(version As Integer) As Boolean
             Try
                 Dim rutaBase As String = "C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App"
                 If Not Directory.Exists(rutaBase) Then Return False
 
-                Dim carpetas = Directory.GetDirectories(rutaBase, "10.*")
+                Dim carpetas = Directory.GetDirectories(rutaBase, $"{version}.*")
                 Return carpetas.Length > 0
             Catch
                 Return False

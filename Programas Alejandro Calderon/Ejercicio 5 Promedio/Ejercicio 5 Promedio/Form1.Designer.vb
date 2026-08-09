@@ -210,6 +210,8 @@ Partial Class Form1
         Font = New Font("Berlin Sans FB", 14F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Margin = New Padding(6)
         Name = "Form1"
+        StartPosition = FormStartPosition.CenterScreen
+        FormBorderStyle = FormBorderStyle.None
         Text = "Form1"
         GroupBox1.ResumeLayout(False)
         GroupBox1.PerformLayout()

@@ -174,6 +174,8 @@ Partial Class Form1
         Me.ForeColor = System.Drawing.Color.White
         Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Name = "Form1"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Text = "Radio Button"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
